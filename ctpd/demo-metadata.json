@@ -1,0 +1,28 @@
+{
+  "research_lead": "Huang Jiahao",
+  "ai_assistance": "MONSTER",
+  "seed": 42,
+  "epochs": {
+    "anchor": 20,
+    "clean-fixed": 14,
+    "clean-projected": 15,
+    "moderate-fixed": 1,
+    "moderate-projected": 15,
+    "severe-fixed": 1,
+    "severe-projected": 15
+  },
+  "source_checkpoint_sha256": {
+    "anchor": "3121d07b2941afd1caddc3b3cb10466be02db1aed677cc05ee8bf0ccde3414cb",
+    "clean-fixed": "c82ae44239a17430ed8518b7ef69264c5c4497ff9e46d36ee13387cf28794bf9",
+    "clean-projected": "5013764615eaa39f73ebfa1587be2366aa324db947d6b4db14fb2a774fcee821",
+    "moderate-fixed": "9222a2e2d6451d98ac7292bf094109789d41241d240aa11ce6616d605b3500bc",
+    "moderate-projected": "b46a673f050eb3d81b48dd99bb8e5b039e5d0ff0f34debdca12c0ae8c3b73152",
+    "severe-fixed": "50986b3a7379e8f2da0eccb5bce628b5293f73651be98577b8d0b3ca9f26b645",
+    "severe-projected": "3aeaf77550f9cb02adba27d57117ab88da409e7e5194c57c2b587b0bd7c06d19"
+  },
+  "feature_dimension": 768,
+  "classes": 2048,
+  "backbone": "facebook/dinov2-small",
+  "backbone_revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "note": "Frozen DINOv2 representation and linear 2048-way head; heads actually trained on RTX5090, NumPy FP32 computation can differ slightly from GPU TF32."
+}

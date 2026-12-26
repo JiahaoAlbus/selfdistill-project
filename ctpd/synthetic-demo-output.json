@@ -1,0 +1,100 @@
+{
+  "seed": 42,
+  "condition": "severe",
+  "kind": "feature",
+  "models": {
+    "CE anchor": {
+      "epoch": 20,
+      "head_ms": 203.26847099977385,
+      "top5": [
+        {
+          "class": 447,
+          "species": "02177_Animalia_Arthropoda_Insecta_Lepidoptera_Sphingidae_Ceratomia_catalpae",
+          "probability": 0.028505947440862656
+        },
+        {
+          "class": 167,
+          "species": "00832_Animalia_Arthropoda_Insecta_Hymenoptera_Vespidae_Polistes_exclamans",
+          "probability": 0.014198964461684227
+        },
+        {
+          "class": 156,
+          "species": "00778_Animalia_Arthropoda_Insecta_Hymenoptera_Halictidae_Halictus_rubicundus",
+          "probability": 0.010705361142754555
+        },
+        {
+          "class": 817,
+          "species": "03986_Animalia_Chordata_Aves_Passeriformes_Muscicapidae_Muscicapa_adusta",
+          "probability": 0.010354490019381046
+        },
+        {
+          "class": 347,
+          "species": "01674_Animalia_Arthropoda_Insecta_Lepidoptera_Noctuidae_Orthosia_gothica",
+          "probability": 0.010193442925810814
+        }
+      ]
+    },
+    "Fixed KD": {
+      "epoch": 1,
+      "head_ms": 318.0594310001652,
+      "top5": [
+        {
+          "class": 447,
+          "species": "02177_Animalia_Arthropoda_Insecta_Lepidoptera_Sphingidae_Ceratomia_catalpae",
+          "probability": 0.02787085436284542
+        },
+        {
+          "class": 817,
+          "species": "03986_Animalia_Chordata_Aves_Passeriformes_Muscicapidae_Muscicapa_adusta",
+          "probability": 0.017728451639413834
+        },
+        {
+          "class": 167,
+          "species": "00832_Animalia_Arthropoda_Insecta_Hymenoptera_Vespidae_Polistes_exclamans",
+          "probability": 0.012511631473898888
+        },
+        {
+          "class": 156,
+          "species": "00778_Animalia_Arthropoda_Insecta_Hymenoptera_Halictidae_Halictus_rubicundus",
+          "probability": 0.01126086339354515
+        },
+        {
+          "class": 859,
+          "species": "04268_Animalia_Chordata_Aves_Passeriformes_Turdidae_Catharus_minimus",
+          "probability": 0.011210652999579906
+        }
+      ]
+    },
+    "CTPD": {
+      "epoch": 15,
+      "head_ms": 311.012005000066,
+      "top5": [
+        {
+          "class": 447,
+          "species": "02177_Animalia_Arthropoda_Insecta_Lepidoptera_Sphingidae_Ceratomia_catalpae",
+          "probability": 0.0565313845872879
+        },
+        {
+          "class": 156,
+          "species": "00778_Animalia_Arthropoda_Insecta_Hymenoptera_Halictidae_Halictus_rubicundus",
+          "probability": 0.02230129949748516
+        },
+        {
+          "class": 167,
+          "species": "00832_Animalia_Arthropoda_Insecta_Hymenoptera_Vespidae_Polistes_exclamans",
+          "probability": 0.015622494742274284
+        },
+        {
+          "class": 817,
+          "species": "03986_Animalia_Chordata_Aves_Passeriformes_Muscicapidae_Muscicapa_adusta",
+          "probability": 0.01549276802688837
+        },
+        {
+          "class": 347,
+          "species": "01674_Animalia_Arthropoda_Insecta_Lepidoptera_Noctuidae_Orthosia_gothica",
+          "probability": 0.013075227849185467
+        }
+      ]
+    }
+  }
+}

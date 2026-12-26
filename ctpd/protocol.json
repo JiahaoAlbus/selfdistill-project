@@ -1,0 +1,50 @@
+{
+  "research_lead": "Huang Jiahao",
+  "ai_assistance": "MONSTER",
+  "scope": "independent species replication, 2048 classes disjoint from prior CPU 512 classes (same source train-mini archive); all head models start new from scratch on extracted frozen DINOv2 features; original official validation not touched.",
+  "classes": 2048,
+  "samples": 102400,
+  "fit": 61440,
+  "probe": 10240,
+  "internal_val": 10240,
+  "sealed_test": 20480,
+  "split_seed": 52127,
+  "class_selection_seed": 82512026,
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "base_epochs": 20,
+  "extra_epochs": 16,
+  "batch": 1024,
+  "probe_each": 384,
+  "teacher_corruption": {
+    "clean": [
+      0,
+      0
+    ],
+    "moderate": [
+      0.25,
+      0.65
+    ],
+    "severe": [
+      0.5,
+      0.9
+    ]
+  },
+  "teacher_T": 2.0,
+  "fixed_aux_weight": 0.3,
+  "candidate_alpha": [
+    0,
+    0.5,
+    1,
+    2
+  ],
+  "risk_constraints": "risk_core paired clean LCB > 0 vs virtual CE, hard/shift LCB >= -.002, CE fallback. Anchor_guard compares to unchanged model, clean LCB > 0, anchor-correct harms cannot increase on probe, anchor-correct loss mean degradation <= .002, hard/shift >= -.002; choose no-op if no action admissible. Training-only heuristic, not population certificate.",
+  "new_corrective_method": "Corrected-Trust Projected Distillation (CTPD). Repair teacher probabilities using minimal convex mixture with ground truth so the true class is at least as probable as any distractor. Trust=q_true/q_max before repair. Add corrected trusted KD gradient to CE; project auxiliary in AdamW approximate update metric against separate anchor-correct and anchor-wrong true-label probe gradients; compare exact virtual candidates with CE. Protect anchor-correct flips and NLL relative to CE-only, favor clean and anchor-wrong loss improvement; fallback CE continues learning. trust_fixed and project_random are matched repaired-target and matched schedule controls. Not a theorem or prior-art novelty claim.",
+  "matched_random": "exact per-epoch multiset of each gate alpha/noop permuted, same data and optimizer; random plan derived solely from trained gate log, before any test evaluation",
+  "train": "linear 768x2048, AdamW lr .0015 cosine schedule with floor .15, wd .01, norm clipping 5; label smoothing .05; fit drop .08, probe drop .20",
+  "metrics": "harm conditional on CE anchor correct; net suppression vs fixed, rescue and newly introduced errors, accuracy and affected-class accuracy; matched random control; aggregate three paired seeds. Train/probe/val/test stratified; no test used for fitting or choosing checkpoints",
+  "compute": "CUDA torch matmul precision high; exact training numerical results may differ from CPU due hardware; reported separately."
+}
